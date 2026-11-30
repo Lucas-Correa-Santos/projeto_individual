@@ -34,7 +34,7 @@ function respostasCertas() {
     FROM quiz q
     INNER JOIN usuario u ON q.fk_usuario = u.id
     GROUP BY u.username
-    ORDER BY Respostas_Certas DESC, u.username DESC
+    ORDER BY Respostas_Certas DESC, u.username ASC
     LIMIT 5;
     `;
     console.log("Executando a instrução SQL: \n" + instrucao);

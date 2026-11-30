@@ -89,6 +89,8 @@ GROUP BY aspecto
 ORDER BY quantidade DESC
 LIMIT 1;
 
+select * from avaliacao;
+
 INSERT INTO avaliacao
 (fk_usuario, aspecto, tema, nota, conhecia)
 VALUES
@@ -163,7 +165,6 @@ VALUES
 );
 
 
-UPDATE usuario SET tipo_tita = "mandibula" WHERE id = 1;
     -- SELECT DE AVALIAÇÃO DA DASHBOARD	
 SELECT
     CASE
@@ -185,6 +186,7 @@ ORDER BY
         WHEN 'Excelente' THEN 5
     END;
     
+
 -- SELECT TIPO DE TITANS ESCOLHIDOS
 SELECT
     tipo_tita,

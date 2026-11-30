@@ -36,7 +36,7 @@
 
         <div class="btn-nav-white">
             <a href="perfil.html">
-            <h3>Meu Perfil</h3>
+                <h3>Meu Perfil</h3>
             </a>
         </div>
 
@@ -79,11 +79,12 @@
                 <div class="kpi-card">
                     <div class="kpi-info">
                         <span>Média de avaliação do anime</span>
-                        <h2 id="mediaAvaliacoes" style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;"></h2>
+                        <h2 id="mediaAvaliacoes"
+                            style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;"></h2>
                     </div>
-                </div> 
+                </div>
 
-                
+
 
                 <div class="kpi-card">
                     <div class="kpi-info">
@@ -95,7 +96,8 @@
                 <div class="kpi-card">
                     <div class="kpi-info">
                         <span>Suas tentativas no quiz</span>
-                        <h2 id="tentativasUser" style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;"></h2>
+                        <h2 id="tentativasUser"
+                            style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;"></h2>
                     </div>
                 </div>
 
@@ -164,39 +166,39 @@
 
     function mediaAvaliacoes() {
         fetch(`/avaliacao/grafico/mediaAvaliacoes`, { cache: 'no-store' })
-    .then(function (response) {
-        if (response.ok) {
-            response.json().then(function (resposta) {
-                console.log('Dados recebidos (mediaAvaliacoes):', resposta);
-                // Se 'resposta' for um Array (ex: [{ media: 8.5 }]), pegue o primeiro item:
-                const dados = Array.isArray(resposta) ? resposta[0] : resposta;
-                // Usa ?. para evitar erro caso venha vazio do banco
-                const valorMedia = dados.media ?? dados['Suas tentativas no quiz'] ?? 'Sem avaliações';
-                document.getElementById("mediaAvaliacoes").textContent = valorMedia;
+            .then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (resposta) {
+                        console.log('Dados recebidos (mediaAvaliacoes):', resposta);
+                        // Se 'resposta' for um Array (ex: [{ media: 8.5 }]), pegue o primeiro item:
+                        const dados = Array.isArray(resposta) ? resposta[0] : resposta;
+                        // Usa ?. para evitar erro caso venha vazio do banco
+                        const valorMedia = dados.media ?? dados['Suas tentativas no quiz'] ?? 'Sem avaliações';
+                        document.getElementById("mediaAvaliacoes").textContent = valorMedia;
+                    });
+                }
+            })
+            .catch(function (erro) {
+                console.error('Erro na requisição:', erro);
             });
-        }
-    })
-    .catch(function (erro) {
-        console.error('Erro na requisição:', erro);
-    });
     }
 
     function temaFavorito() {
         fetch(`/avaliacao/grafico/temaFavorito`, { cache: 'no-store' })
-    .then(function (response) {
-        if (response.ok) {
-            response.json().then(function (resposta) {
-                console.log('Dados recebidos (temaFavorito):', resposta);
-                const dados = Array.isArray(resposta) ? resposta[0] : resposta;
-                // Usa ?. para evitar erro caso venha vazio do banco
-                const tema = dados.media ?? dados['aspecto'] ?? 'Sem tema favorito';
-                document.getElementById("temaFavorito").textContent = tema;
+            .then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (resposta) {
+                        console.log('Dados recebidos (temaFavorito):', resposta);
+                        const dados = Array.isArray(resposta) ? resposta[0] : resposta;
+                        // Usa ?. para evitar erro caso venha vazio do banco
+                        const tema = dados.media ?? dados['aspecto'] ?? 'Sem tema favorito';
+                        document.getElementById("temaFavorito").textContent = tema;
+                    });
+                }
+            })
+            .catch(function (erro) {
+                console.error('Erro na requisição:', erro);
             });
-        }
-    })
-    .catch(function (erro) {
-        console.error('Erro na requisição:', erro);
-    });
     }
 
     function tentativasUser() {
@@ -209,251 +211,258 @@
         }
 
         fetch(`/avaliacao/grafico/tentativasUser?userID=${userId}`, { cache: 'no-store' })
-    .then(function (response) {
-        if (response.ok) {
-            response.json().then(function (resposta) {
-                console.log('Dados recebidos (tentativasUser):', resposta);
-                // Se 'resposta' for um Array (ex: [{ tentativasUsuario: 8 }]), pegue o primeiro item:
-                const dados = Array.isArray(resposta) ? resposta[0] : resposta;
-                // Usa ?? para evitar erro caso venha vazio do banco; aceita tanto tentativasUsuario quanto tentativas
-                const tentativasUsuario = dados?.tentativasUsuario ?? dados?.tentativas ?? 'Sem tentativas';
-                document.getElementById("tentativasUser").textContent = tentativasUsuario;
+            .then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (resposta) {
+                        console.log('Dados recebidos (tentativasUser):', resposta);
+                        // Se 'resposta' for um Array (ex: [{ tentativasUsuario: 8 }]), pegue o primeiro item:
+                        const dados = Array.isArray(resposta) ? resposta[0] : resposta;
+                        // Usa ?? para evitar erro caso venha vazio do banco; aceita tanto tentativasUsuario quanto tentativas
+                        const tentativasUsuario = dados?.tentativasUsuario ?? dados?.tentativas ?? 'Sem tentativas';
+                        document.getElementById("tentativasUser").textContent = tentativasUsuario;
+                    });
+                } else {
+                    console.error('Resposta não OK ao buscar tentativas do usuário');
+                    document.getElementById("tentativasUser").textContent = 'Sem tentativas';
+                }
+            })
+            .catch(function (erro) {
+                console.error('Erro na requisição:', erro);
+                document.getElementById("tentativasUser").textContent = 'Sem tentativas';
             });
-        } else {
-            console.error('Resposta não OK ao buscar tentativas do usuário');
-            document.getElementById("tentativasUser").textContent = 'Sem tentativas';
-        }
-    })
-    .catch(function (erro) {
-        console.error('Erro na requisição:', erro);
-        document.getElementById("tentativasUser").textContent = 'Sem tentativas';
-    });
     }
 
-            // Função para obter dados dos tipos de titãs mais escolhidos
-            function tiposTitasGrafico() {
+    // Função para obter dados dos tipos de titãs mais escolhidos
+    function tiposTitasGrafico() {
 
-                fetch(`/avaliacao/grafico/tiposTitas`, { cache: 'no-store' }).then(function (response) {
-                    if (response.ok) {
-                        response.json().then(function (resposta) {
-                            console.log(`Dados recebidos (tiposTitas): ${JSON.stringify(resposta)}`);
-                            // resposta já vem na ordem desejada pelo banco (quantidade desc)
-                            plotarGraficoTiposTitas(resposta);
-                        });
-                    } else {
-                        console.error('Nenhum dado encontrado ou erro na API (tiposTitas)');
-                    }
-                })
-                    .catch(function (error) {
-                        console.error(`Erro na obtenção dos dados p/ gráfico tiposTitas: ${error.message}`);
-                    });
+        fetch(`/avaliacao/grafico/tiposTitas`, { cache: 'no-store' }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos (tiposTitas): ${JSON.stringify(resposta)}`);
+                    // resposta já vem na ordem desejada pelo banco (quantidade desc)
+                    plotarGraficoTiposTitas(resposta);
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API (tiposTitas)');
             }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico tiposTitas: ${error.message}`);
+            });
+    }
 
-            function plotarGraficoTiposTitas(resposta) {
-                console.log('plotando gráfico de tipos de titãs...');
+    function plotarGraficoTiposTitas(resposta) {
+        console.log('plotando gráfico de tipos de titãs...');
 
-                let labels = [];
-                let dados = {
-                    labels: labels,
-                    datasets: [
-                        {
-                            label: 'Quantidade',
-                            data: [],
-                            backgroundColor: [
-                                'rgba(139,37,37,0.8)'
-                            ],
-                            borderColor: 'rgb(199, 52, 52)'
-                        }]
-                };
+        let labels = [];
+        let dados = {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Quantidade',
+                    data: [],
+                    backgroundColor: [
+                        'rgba(139,37,37,0.8)'
+                    ],
+                    borderColor: 'rgb(199, 52, 52)'
+                }]
+        };
 
-                for (let i = 0; i < resposta.length; i++) {
-                    var registro = resposta[i];
-                    // dependendo do nome da coluna retornada pelo banco, ajustar abaixo
-                    labels.push(registro.tipo_tita || registro.tipoTita || registro.Tipo_Tita || registro.Tipo);
-                    dados.datasets[0].data.push(registro.quantidade || registro.Quantidade || registro.qtd);
-                }
+        for (let i = 0; i < resposta.length; i++) {
+            var registro = resposta[i];
+            // dependendo do nome da coluna retornada pelo banco, ajustar abaixo
+            labels.push(registro.tipo_tita || registro.tipoTita || registro.Tipo_Tita || registro.Tipo);
+            dados.datasets[0].data.push(registro.quantidade || registro.Quantidade || registro.qtd);
+        }
 
-                const config = {
-                    type: 'bar',
-                    data: dados,
-                    options: {
-                        plugins: {
-                            title: {
-                                display: true,
-                                text: 'Tipos de titãs mais escolhidos',
-                                align: 'center',
-                                color: '#17191D',
-                            },
-                        },
-                        indexAxis: 'x'
-                    }
-                };
-
-                // cria o gráfico na canvas tiposTitas
-                let myChart = new Chart(
-                    document.getElementById(`tiposTitas`),
-                    config
-                );
+        const config = {
+            type: 'bar',
+            data: dados,
+            options: {
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Tipos de titãs mais escolhidos',
+                        align: 'center',
+                        color: '#17191D',
+                    },
+                },
+                indexAxis: 'x'
             }
+        };
 
-            // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
-            // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
-            // A função *plotarGrafico* também invoca a função *atualizarGrafico*
-            function plotarGraficorespostasCertas(resposta) {
+        // cria o gráfico na canvas tiposTitas
+        let myChart = new Chart(
+            document.getElementById(`tiposTitas`),
+            config
+        );
+    }
 
-                console.log('iniciando plotagem do gráfico...');
+    // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
+    // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
+    // A função *plotarGrafico* também invoca a função *atualizarGrafico*
+    function plotarGraficorespostasCertas(resposta) {
 
-                // Criando estrutura para plotar gráfico - labels
-                let labels = [];
+        console.log('iniciando plotagem do gráfico...');
 
-                // Criando estrutura para plotar gráfico - dados
-                let dados = {
-                    labels: labels,
-                    datasets: [
-                        {
-                            label: 'Quantidade',
-                            data: [],
-                            backgroundColor: [
-                                'rgba(199,52,52,0.8)'
-                            ],
-                            fill: false,
-                            borderColor: 'rgb(199, 52, 52)',
-                            tension: 0.1
-                        }]
-                };
+        // Criando estrutura para plotar gráfico - labels
+        let labels = [];
 
-                console.log('----------------------------------------------')
-                console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
-                console.log(resposta)
+        // Criando estrutura para plotar gráfico - dados
+        let dados = {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Quantidade',
+                    data: [],
+                    backgroundColor: [
+                        'rgba(199,52,52,0.8)'
+                    ],
+                    fill: false,
+                    borderColor: 'rgb(199, 52, 52)',
+                    tension: 0.1
+                }]
+        };
 
-                // Inserindo valores recebidos em estrutura para plotar o gráfico
-                for (let i = 0; i < resposta.length; i++) {
-                    var registro = resposta[i];
-                    labels.push(registro.Nome);
-                    dados.datasets[0].data.push(registro.Respostas_Certas);
-                }
+        console.log('----------------------------------------------')
+        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
+        console.log(resposta)
 
-                console.log('----------------------------------------------')
-                console.log('O gráfico será plotado com os respectivos valores:')
-                console.log('Labels:')
-                console.log(labels)
-                console.log('Dados:')
-                console.log(dados.datasets)
-                console.log('----------------------------------------------')
+        // Inserindo valores recebidos em estrutura para plotar o gráfico
+        for (let i = 0; i < resposta.length; i++) {
+            var registro = resposta[i];
+            labels.push(registro.Nome);
+            dados.datasets[0].data.push(registro.Respostas_Certas);
+        }
 
-                // Criando estrutura para plotar gráfico - config
-                const config = {
-                    type: 'bar',
-                    data: dados,
-                    options: {
-                        plugins: {
-                            title: {
-                                display: true,                // habilita o título
-                                text: 'Usuarios com mais respostas certas no Quiz',    // texto do título (pode ser uma string ou variável)
-                                backgroundColor: [
-                                    'rgba(199,52,52,0.8)',
-                                ],
-                                align: 'center',              // 'start' | 'center' | 'end'
-                                color: '#17191D',             // cor do título
-                            },
-                        },
-                    }
-                };
+        console.log('----------------------------------------------')
+        console.log('O gráfico será plotado com os respectivos valores:')
+        console.log('Labels:')
+        console.log(labels)
+        console.log('Dados:')
+        console.log(dados.datasets)
+        console.log('----------------------------------------------')
 
-                // Adicionando gráfico criado em div na tela
-                let myChart = new Chart(
-                    document.getElementById(`respostasCertas`),
-                    config
-                );
+        // Criando estrutura para plotar gráfico - config
+        const config = {
+            type: 'bar',
+            data: dados,
+            options: {
+                plugins: {
+                    title: {
+                        display: true,                // habilita o título
+                        text: 'Usuarios com mais respostas certas no Quiz',    // texto do título (pode ser uma string ou variável)
+                        backgroundColor: [
+                            'rgba(199,52,52,0.8)',
+                        ],
+                        align: 'center',              // 'start' | 'center' | 'end'
+                        color: '#17191D',             // cor do título
+                    },
+                },
             }
+        };
+
+        // Adicionando gráfico criado em div na tela
+        let myChart = new Chart(
+            document.getElementById(`respostasCertas`),
+            config
+        );
+    }
 
 
 
-            function notaAnimeGrafico() {
+    function notaAnimeGrafico() {
 
-                fetch(`/avaliacao/grafico/notaAnime`, { cache: 'no-store' }).then(function (response) {
-                    if (response.ok) {
-                        response.json().then(function (resposta) {
-                            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                            resposta.reverse();
-                            plotarGraficoNotaAnime(resposta);
-                        });
-                    } else {
-                        console.error('Nenhum dado encontrado ou erro na API');
-                    }
-                })
-                    .catch(function (error) {
-                        console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-                    });
+        fetch(`/avaliacao/grafico/notaAnime`, { cache: 'no-store' }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    resposta.reverse();
+                    plotarGraficoNotaAnime(resposta);
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
             }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+            });
+    }
 
-            // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
-            // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
-            // A função *plotarGrafico* também invoca a função *atualizarGrafico*
-            function plotarGraficoNotaAnime(resposta) {
+    // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
+    // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
+    // A função *plotarGrafico* também invoca a função *atualizarGrafico*
+    function plotarGraficoNotaAnime(resposta) {
 
-                console.log('iniciando plotagem do gráfico...');
+        console.log('iniciando plotagem do gráfico...');
 
-                // Criando estrutura para plotar gráfico - labels
-                let labels = [];
+        // Criando estrutura para plotar gráfico - labels
+        let labels = [];
 
-                // Criando estrutura para plotar gráfico - dados
-                let dados = {
-                    labels: labels,
-                    datasets: [
-                        {
-                            label: 'Quantidade',
-                            data: [],
-                            fill: false,
-                            borderColor: 'rgb(199, 52, 52)',
-                            tension: 0.1
-                        }]
-                };
+        // Criando estrutura para plotar gráfico - dados
+        let dados = {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Quantidade',
+                    data: [],
+                    fill: false,
+                    borderColor: 'rgb(58, 90, 64',
+                    backgroundColor: [
+                        'rgb(88, 129, 87)',
+                        'rgb(163, 177, 138)',
+                        'rgb(255, 243, 176)',
+                        'rgb(226, 109, 92)',
+                        'rgb(219, 58, 52)'
+                    ],
+                    tension: 0.1
+                }]
+        };
 
-                console.log('----------------------------------------------')
-                console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
-                console.log(resposta)
+        console.log('----------------------------------------------')
+        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
+        console.log(resposta)
 
-                // Inserindo valores recebidos em estrutura para plotar o gráfico
-                for (let i = 0; i < resposta.length; i++) {
-                    var registro = resposta[i];
-                    labels.push(registro.classificacao);
-                    dados.datasets[0].data.push(registro.quantidade);
-                }
+        // Inserindo valores recebidos em estrutura para plotar o gráfico
+        for (let i = 0; i < resposta.length; i++) {
+            var registro = resposta[i];
+            labels.push(registro.classificacao);
+            dados.datasets[0].data.push(registro.quantidade);
+        }
 
-                console.log('----------------------------------------------')
-                console.log('O gráfico será plotado com os respectivos valores:')
-                console.log('Labels:')
-                console.log(labels)
-                console.log('Dados:')
-                console.log(dados.datasets)
-                console.log('----------------------------------------------')
+        console.log('----------------------------------------------')
+        console.log('O gráfico será plotado com os respectivos valores:')
+        console.log('Labels:')
+        console.log(labels)
+        console.log('Dados:')
+        console.log(dados.datasets)
+        console.log('----------------------------------------------')
 
-                // Criando estrutura para plotar gráfico - config
-                const config = {
-                    type: 'pie',
-                    data: dados,
-                    options: {
-                        plugins: {
-                            title: {
-                                display: true,                // habilita o título
-                                text: 'Avaliações do anime',    // texto do título (pode ser uma string ou variável)
-                                backgroundColor: [
-                                    'rgba(199,52,52,0.8)'
-                                ],
-                                align: 'center',              // 'start' | 'center' | 'end'
-                                color: '#17191D',             // cor do título
-                            },
-                        },
-                    }
-                };
-
-                // Adicionando gráfico criado em div na tela
-                let myChart = new Chart(
-                    document.getElementById(`notaAnime`),
-                    config
-                );
+        // Criando estrutura para plotar gráfico - config
+        const config = {
+            type: 'pie',
+            data: dados,
+            options: {
+                plugins: {
+                    title: {
+                        display: true,                // habilita o título
+                        text: 'Avaliações do anime',    // texto do título (pode ser uma string ou variável)
+                        backgroundColor: [
+                            'rgba(199,52,52,0.8)'
+                        ],
+                        align: 'center',              // 'start' | 'center' | 'end'
+                        color: '#17191D',             // cor do título
+                    },
+                },
             }
+        };
+
+        // Adicionando gráfico criado em div na tela
+        let myChart = new Chart(
+            document.getElementById(`notaAnime`),
+            config
+        );
+    }
 
 
     // Esta função *atualizarGrafico* atualiza o gráfico que foi renderizado na página,
