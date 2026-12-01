@@ -949,20 +949,20 @@ canvas {
 
 /* KPI 2 */
 .kpi-card:nth-child(1) {
-    background-color: #dcfce7;
+    background-color: #e8fcef;
 
 }
 
 
 /* KPI 3 */
 .kpi-card:nth-child(2) {
-    background-color: #fef3c7;
+    background-color: #fff7d5;
 }
 
 
 /* KPI 4 */
 .kpi-card:nth-child(3) {
-    background-color: #fce7f3;
+    background-color: #ffdede;
 }
 
 .kpi-icon {

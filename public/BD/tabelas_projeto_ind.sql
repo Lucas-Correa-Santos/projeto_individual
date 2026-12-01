@@ -94,54 +94,41 @@ select * from avaliacao;
 INSERT INTO avaliacao
 (fk_usuario, aspecto, tema, nota, conhecia)
 VALUES
-(11, 'historia', 'liberdade', 5, 'sim_assisti');
+(9, 'historia', 'liberdade', 5, 'assistindo');
 
 
 INSERT INTO quiz
 (fk_usuario, respostas_certas, respostas_erradas, pontuacao_final)
 VALUES
 
--- Usuário 4
-(11, 12, 3, 12),
-(11, 10, 5, 10),
-(11, 14, 1, 14),
-(11, 11, 4, 11),
-(11, 13, 2, 13),
 
--- Usuário 5
-(10, 8, 7, 8),
-(10, 9, 6, 9),
 (10, 11, 4, 11),
-(10, 7, 8, 7),
 (10, 10, 5, 10),
 
 -- Usuário 6
 (9, 5, 10, 5),
-(9, 7, 8, 7),
-(9, 9, 6, 9),
-(9, 12, 3, 12),
-(9, 10, 5, 10);
+(9, 7, 8, 7);
 
-
+SELECT * FROM usuario;
 INSERT INTO usuario 
 (username, email, senha, tipo_usuario, tipo_tita)
 VALUES
 
 (
-    'lucas',
-    'lucas@email.com',
+    'Araripe',
+    'araripe@email.com',
     '12345679',
     'padrao',
     'ataque'
 ),
 
 (
-    'eren',
-    'eren@email.com',
+    'JP',
+    'jp@email.com',
     '123456',
     'padrao',
     'ataque'
-),
+);
 (
     'mikasa',
     'mikasa@email.com',
