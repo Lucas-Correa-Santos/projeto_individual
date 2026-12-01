@@ -4,6 +4,7 @@ USE shingeki;
 
 SELECT * FROM usuario;
 
+
 CREATE TABLE usuario(
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	username VARCHAR(50) NOT NULL UNIQUE,
@@ -128,7 +129,7 @@ VALUES
     '123456',
     'padrao',
     'ataque'
-);
+),
 (
     'mikasa',
     'mikasa@email.com',
